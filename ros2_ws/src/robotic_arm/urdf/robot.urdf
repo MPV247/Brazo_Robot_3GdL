@@ -121,4 +121,22 @@
     </inertial>
   </link>
 
+  <!-- Extremo de link3 (soporte / herramienta) -->
+  <joint name="joint3_to_tool_mount" type="fixed">
+    <parent link="link3"/>
+    <child link="tool_mount_link"/>
+    <origin xyz="0.0 -0.055 -0.0217" rpy="1.57 1.57 0"/>
+  </joint>
+
+  <link name="tool_mount_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <!-- Extremo de link3 (soporte / acople + boli) -->
+
+
 </robot>
