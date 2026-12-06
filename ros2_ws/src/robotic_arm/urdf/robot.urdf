@@ -1,6 +1,7 @@
 <?xml version="1.0"?>
 <robot name="brazo_3gdl">
 
+  <!-- BASE LINK -->
   <link name="base_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -24,6 +25,7 @@
     </inertial>
   </link>
 
+  <!-- TF BASE LINK TO LINK1 -->
   <joint name="joint1" type="revolute">
     <parent link="base_link"/>
     <child link="link1"/>
@@ -55,7 +57,7 @@
     </inertial>
   </link>
 
-  
+  <!-- TF LINK1 TO LINK2 -->
   <joint name="joint2" type="revolute">
     <parent link="link1"/>
     <child link="link2"/>
@@ -75,16 +77,48 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0 0.0 0.0" rpy="0 -1.57 0"/>
+      <origin xyz="0.0055 0.0492 -0.02" rpy="1.57 -1.57 0"/>
       <geometry>
         <mesh filename="package://robotic_arm/meshes/link2.stl" scale="1 1 1"/>
       </geometry>
     </collision>
     <inertial>
-      <origin xyz="0.0 0.0 0.0" rpy="0 -1.57 0"/>
+      <origin xyz="0.0055 0.0492 -0.02" rpy="1.57 -1.57 0"/>
       <mass value="0.10"/>
       <inertia ixx="5e-5" ixy="0" ixz="0" iyy="5e-5" iyz="0" izz="5e-5"/>
     </inertial>
   </link>
   
+    <!-- TF LINK2 TO LINK3 -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0.0 -0.07885 -0.0385" rpy="0 3.14 0"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.5" velocity="1.5"/>
+  </joint>
+
+  <link name="link3">
+    <visual>
+      <origin xyz="-0.005 0.128 -0.019" rpy="1.57 1.57 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm/meshes/link3.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="verde_link3">
+        <color rgba="0.20 0.70 0.35 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.005 0.128 -0.019" rpy="1.57 1.57 0"/>
+      <geometry>
+        <mesh filename="package://robotic_arm/meshes/link3.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.005 0.128 -0.019" rpy="1.57 1.57 0"/>
+      <mass value="0.10"/>
+      <inertia ixx="5e-5" ixy="0" ixz="0" iyy="5e-5" iyz="0" izz="5e-5"/>
+    </inertial>
+  </link>
+
 </robot>
