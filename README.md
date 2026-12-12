@@ -171,7 +171,7 @@ En **MoveIt Controllers** se configura el controlador que MoveIt utiliza para ej
   <em>Controlador <code>arm_controller</code> de tipo <code>FollowJointTrajectory</code> asignado a <code>joint1</code>, <code>joint2</code> y <code>joint3</code>.</em>
 </p>
 
-### 8. Creación del Paquete.
+#### 8. Creación del Paquete.
 
 <p align="center">
   <img src="Pictures/moveit_paso_8_1.png" width="360" alt="4_1">
